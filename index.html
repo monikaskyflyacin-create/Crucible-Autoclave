@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crucible Autoclave — 2D Survival Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>CRUCIBLE AUTOCLAVE</h1>
+      </div>
+      <div class="top-actions">
+        <button id="soundToggleBtn" class="btn btn-ghost" type="button" aria-label="Toggle sound">
+          Sound: ON
+        </button>
+      </div>
+    </header>
+
+    <div id="fileWarning" class="file-warning hidden" role="alert">
+      ES modules require a local HTTP server (for example: <code>npx serve .</code> or VS Code Live Server) rather than opening via <code>file://</code>.
+    </div>
+
+    <main class="stage-wrapper">
+      <section id="hudBar" class="hud-bar hidden" aria-label="Game HUD">
+        <div class="hud-left">
+          <span id="hudGameTitle" class="hud-title">Crucible Autoclave</span>
+          <span id="hudLevelBadge" class="hud-badge">Shift 01</span>
+        </div>
+        <div id="hudStats" class="hud-stats"></div>
+        <div class="hud-controls">
+          <button id="restartBtn" class="btn btn-small" type="button">Restart</button>
+          <button id="pauseBtn" class="btn btn-small" type="button">Pause</button>
+          <button id="menuBtn" class="btn btn-small btn-ghost" type="button">Title</button>
+        </div>
+      </section>
+
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="600"></canvas>
+
+        <section id="menuScreen" class="overlay-screen" aria-label="Crucible Autoclave title screen">
+          <div class="title-card">
+            <div class="card-top">
+              <img src="assets/images/crucible-icon.svg" alt="Crucible Autoclave emblem" class="card-icon" />
+              <div class="card-meta">
+                <span class="pill pill-survival">Survival</span>
+                <span class="pill pill-easy">Easy</span>
+              </div>
+            </div>
+            <p class="eyebrow">THERMAL CONTAINMENT // STANDALONE EDITION</p>
+            <h2>Crucible Autoclave</h2>
+            <p class="subtitle">
+              Pilot a thermal maintenance drone inside a pressurized sterilization chamber.
+              Dodge telegraphed steam vents and molten slag while venting relief valves across 3 shifts.
+            </p>
+            <ul class="feature-list">
+              <li><strong>Move:</strong> WASD or Arrow Keys</li>
+              <li><strong>Dash:</strong> Space or Shift (brief invulnerability burst)</li>
+              <li><strong>Vent Valves:</strong> Stand on glowing amber valves or press E</li>
+              <li><strong>Coolant:</strong> Collect blue cryo-cells and rest on Heat Sink pads</li>
+            </ul>
+            <button id="startGameBtn" class="btn btn-amber" type="button">
+              Start Shift 01
+            </button>
+          </div>
+        </section>
+
+        <section id="modalOverlay" class="overlay-screen modal-backdrop hidden" aria-modal="true" role="dialog">
+          <div class="modal-card">
+            <span id="modalBadge" class="pill">STATUS</span>
+            <h2 id="modalTitle">Paused</h2>
+            <p id="modalMessage">Simulation paused.</p>
+            <div id="modalStats" class="modal-stats"></div>
+            <div class="modal-actions">
+              <button id="modalPrimaryBtn" class="btn btn-amber" type="button">Continue</button>
+              <button id="modalSecondaryBtn" class="btn btn-ghost" type="button">Title Screen</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer id="controlsHint" class="controls-hint">
+        Click <strong>Start Shift 01</strong> to enter the autoclave chamber. Press <strong>P</strong> or <strong>Esc</strong> to pause.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('fileWarning').classList.remove('hidden');
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
